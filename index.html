@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="full-screen" content="yes">
+    <title>Dino Game!</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="header-scrolling footer-scrolling">
+    <div id="title-bar">
+        <button id="resetBtn" disabled class="btn-small">End Game</button>
+        <h1>🦕🦖🦕 ANOTHER DINO GAME 🦖🦕🦖</h1>
+        <button id="modeBtn" class="btn-small">Select Mode</button>
+    </div>
+
+    <div id="header">
+        <div class="segment red"></div>
+        <div class="segment orange"></div>
+        <div class="segment yellow"></div>
+        <div class="segment green"></div>
+        <div class="segment blue"></div>
+        <div class="segment purple"></div>
+    </div>
+
+    <div id="scoring">
+        <div>Timer: <span id="timer" class="timer">60</span></div>
+        <div>Score: <span id="score">0</span></div>
+    </div>
+
+    <div id="game"></div>
+
+    <div id="footer">
+        <div class="segment purple"></div>
+        <div class="segment blue"></div>
+        <div class="segment green"></div>
+        <div class="segment yellow"></div>
+        <div class="segment orange"></div>
+        <div class="segment red"></div>
+    </div>
+
+    <div id="game-level-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="select-title">Select Difficulty Level</h2>
+                <p class="difficulty-desc">Instructions: Help the dino save its eggs by moving it across the screen as the eggs fall. Avoid the rocks because they will leave you stunned. If a comet hits, then it's game over!!!</p>
+            </div>
+            <div class="modal-body">
+                <div class="difficulty-option">
+                    <input type="radio" id="easy" name="game_difficulty" value="easy" checked>
+                    <label for="easy">
+                        <span class="difficulty-icon">🦕</span>
+                        <span class="difficulty-name">Cozy</span>
+                        <span class="difficulty-desc">Just for fun</span>
+                    </label>
+                </div>
+                <div class="difficulty-option">
+                    <input type="radio" id="medium" name="game_difficulty" value="medium">
+                    <label for="medium">
+                        <span class="difficulty-icon">🦖</span>
+                        <span class="difficulty-name">Competition</span>
+                        <span class="difficulty-desc">Serious players only</span>
+                    </label>
+                </div>
+                <div class="difficulty-option">
+                    <input type="radio" id="hard" name="game_difficulty" value="hard">
+                    <label for="hard">
+                        <span class="difficulty-icon">☄️</span>
+                        <span class="difficulty-name">Nightmare</span>
+                        <span class="difficulty-desc">Catch the comet and lose everything</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="startBtn" class="btn-primary">Start Game</button>
+                <button id="cancelBtn" class="btn-secondary">Close</button>
+            </div>
+
+            <div class="rainbow-bar"></div>
+        </div>
+    </div>
+
+
+    <div id="game-over-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Game Over</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your final score:</p>
+                <div class="final-score" id="final-score">0</div>
+                <p class="score-message" id="score-message">Great job!</p>
+            </div>
+            <div class="modal-footer">
+                <button id="playAgainBtn" class="btn-primary">Play Again</button>
+                <button id="closeModalBtn" class="btn-secondary">Close</button>
+            </div>
+            <div class="rainbow-bar"></div>
+        </div>
+    </div>
+
+    <audio id="hit-mp3"><source src="media/hit.mp3" type="audio/mpeg"></audio>
+    <audio id="miss-mp3"><source src="media/miss.mp3" type="audio/mpeg"></audio>
+    <audio id="win-mp3"><source src="media/win.mp3" type="audio/mpeg"></audio>
+    <audio id="lose-mp3"><source src="media/lose.mp3" type="audio/mpeg"></audio>
+    <audio id="spawn-mp3"><source src="media/start.mp3" type="audio/mpeg"></audio>
+
+
+    <script>
+        if (navigator.serviceWorker) {
+            navigator.serviceWorker.register(
+                '/sw.js', {
+                    scope: '/'
+                }
+            )
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
